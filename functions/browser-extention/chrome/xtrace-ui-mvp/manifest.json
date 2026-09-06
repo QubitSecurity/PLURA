@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "xTrace — UI MVP",
+  "version": "0.1.0",
+  "description": "ChatGPT·Claude의 답변 복사 버튼 옆에 x 아이콘과 ‘xtrace 저장’ 표시만 추가합니다. 인증·본문 추출·실제 저장·외부 전송은 없습니다.",
+  "minimum_chrome_version": "120",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
